@@ -1,0 +1,76 @@
+% hwstyle.sty -- 课程作业通用样式：版式 / 字体 / 代码块 / 标题 / 题目编号
+% 用法：与本目录的 diffbg.sty 放在 main.tex 同目录，正文导言区 \usepackage{hwstyle}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{hwstyle}[2026/12/01 v1.0 homework style]
+
+% ---------------- 基础宏包 ----------------
+\RequirePackage{ctex}
+\RequirePackage[a4paper,top=2cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{listings}
+\RequirePackage{xcolor}
+\RequirePackage{lstlinebgrd}
+\RequirePackage{diffbg}
+\RequirePackage{caption}
+
+% ---------------- 字体 ----------------
+\RequirePackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\RequirePackage{newtxtext,newtxmath}
+\setCJKmainfont{FandolSong-Regular}[
+  Extension  = .otf,
+  BoldFont   = FandolHei-Regular,
+  ItalicFont = FandolKai-Regular
+]
+
+% ---------------- 颜色 ----------------
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolor}{rgb}{0.95,0.95,0.92}
+
+% ---------------- 代码块默认样式 ----------------
+\lstset{
+  basicstyle   = \small\ttfamily,
+  columns      = fullflexible,
+  keepspaces   = true,
+  breaklines   = true,
+  breakindent  = 0pt,
+  frame        = single,
+  frameround   = tttt,
+  numbers      = left,
+  numberstyle  = \ttfamily\color{gray}\small,
+  commentstyle = \color{codegreen},
+  keywordstyle = \ttfamily
+}
+\captionsetup[lstlisting]{font={bf,small}}
+
+% ---------------- 标题区 ----------------
+\newcommand{\hw@course}{课程名称}
+\newcommand{\hw@title}{作业 1}
+\newcommand{\hw@author}{姓名}
+\newcommand{\hw@id}{学号}
+\newcommand{\hw@class}{班级}
+
+\define@key{hw}{course}{\renewcommand{\hw@course}{#1}}
+\define@key{hw}{title}{\renewcommand{\hw@title}{#1}}
+\define@key{hw}{author}{\renewcommand{\hw@author}{#1}}
+\define@key{hw}{id}{\renewcommand{\hw@id}{#1}}
+\define@key{hw}{class}{\renewcommand{\hw@class}{#1}}
+\newcommand{\hwsetup}[1]{\setkeys{hw}{#1}}
+
+\newcommand{\makehwtitle}{%
+  \begin{center}
+    {\LARGE\bfseries \hw@course\hw@title}\\[0.8em]
+    \hw@author\quad \hw@id\quad \hw@class
+  \end{center}}
+
+% ---------------- 题目编号：\question{标题} -> Q1: 标题 ----------------
+\newcounter{hwq}
+\newcommand{\question}[1]{%
+  \stepcounter{hwq}%
+  \section*{Q\thehwq: #1}%
+}
+
+\endinput

@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+% 新建作业：运行  _template/new-hw.sh hw02 "作业 2"  （或整个目录复制改名）
+% 之后只改下面的 \hwsetup，再从 \question{...} 开始写内容
+\documentclass[a4paper]{article}
+\usepackage{hwstyle}
+
+\hwsetup{
+  course = 课程名称,
+  title  = 作业 1,
+  author = 姓名,
+  id     = 学号,
+  class  = 班级,
+}
+
+\begin{document}
+\makehwtitle
+
+\question{示例题目：文件合并}
+
+写题目要求与步骤说明。普通代码块直接用 lstlisting（样式已在 hwstyle 里设好）：
+
+\begin{lstlisting}[title=Word\_Class1.txt,numbers=none]
+20150101 x
+20150102 y
+20150103 x
+\end{lstlisting}
+
+\begin{enumerate}
+  \item 第一条要求……
+  \item 第二条要求……
+\end{enumerate}
+
+% 需要展示代码 diff 时取消下一行注释：行首 - / + / @@ 会自动整行上色
+\diffinput[title=sample.diff]{sample.diff}
+
+\question{示例题目：表格}
+
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    child  & parent \\
+    \midrule
+    Steven & Lucy   \\
+    Jone   & Lucy   \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\end{document}
