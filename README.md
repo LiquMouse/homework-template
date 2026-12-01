@@ -110,9 +110,16 @@ xelatex main.tex      # 跑两遍，或用 latexmk -xelatex main.tex
 git submodule add git@github.com:LiquMouse/homework-template.git _template
 ```
 
-   正文导言区写 `\usepackage{../_template/hwstyle}`（相对路径即可，无需复制文件）。
+   正文导言区这样写（`input@path` 让 `hwstyle.sty` 里的 `\RequirePackage{diffbg}` 也能在 `_template/` 里找到）：
 
-2. 复制 `hwstyle.sty` + `diffbg.sty` 到作业目录，然后 `\usepackage{hwstyle}`。
+```latex
+\makeatletter
+\def\input@path{{../_template/}}
+\makeatother
+\usepackage{hwstyle}
+```
+
+2. 复制 `hwstyle.sty` + `diffbg.sty` 到作业目录，然后直接 `\usepackage{hwstyle}`。
 
 ## 许可证
 
